@@ -2,6 +2,8 @@
 
 An illustrated flower-shop workbench for building a small bouquet, writing a note, and sending the arrangement as a shareable digital gift.
 
+**Live demo:** https://astafofo.github.io/petalmail/
+
 ## Features
 
 - Twelve individually drawn flower varieties, with adjustable stem counts.
