@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e3d4">
+  <meta name="description" content="Arrange a small illustrated bouquet, add a note, and send it as a digital flower gift.">
+  <meta property="og:title" content="Petalmail — flowers, folded for you">
+  <meta property="og:description" content="A tiny flower shop for making a bouquet and sending a handwritten note.">
+  <meta property="og:image" content="https://astafofo.github.io/petalmail/assets/social-card.svg">
+  <title>Petalmail — flowers, folded for you</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="Petalmail flower shop">petal<span>mail</span><i>✳</i></a>
+    <div class="shop-note"><span class="open-dot"></span> A SMALL FLOWER SHOP <span class="rule"></span> ARRANGED BY HAND</div>
+    <button class="help-button" id="privacy-open" type="button">A NOTE ON SHARING</button>
+  </header>
+  <main id="studio" class="studio">
+    <section class="shop-wall" aria-label="Flower and wrapping selection">
+      <img class="shop-illustration" src="assets/florist-workbench.svg" alt="An original illustration of a quiet flower shop with wooden shelves, vases and gathered stems">
+      <div class="shelf-label"><span>THE MORNING CUT</span><small>12 varieties / in season</small></div>
+      <div id="flower-shelf" class="flower-shelf" role="group" aria-label="Choose a flower"></div>
+      <div class="selection-bar">
+        <div class="selection-name"><small>ON THE TABLE</small><strong id="selected-name">Garden rose</strong></div>
+        <div class="quantity-control" aria-label="Number of stems">
+          <button type="button" id="quantity-down" aria-label="Remove one stem">−</button>
+          <output id="quantity" aria-live="polite">1</output>
+          <button type="button" id="quantity-up" aria-label="Add one stem">+</button>
+        </div>
+        <button id="add-flower" class="add-stem" type="button">ADD STEM <span>↗</span></button>
+      </div>
+      <div class="paper-drawer">
+        <span class="drawer-caption">WRAP & TIE</span>
+        <div class="wrap-options" role="group" aria-label="Choose wrapping paper">
+          <button class="wrap-swatch selected" type="button" data-wrap="linen" aria-label="Linen paper" aria-pressed="true"></button>
+          <button class="wrap-swatch" type="button" data-wrap="rose" aria-label="Dusty rose paper" aria-pressed="false"></button>
+          <button class="wrap-swatch" type="button" data-wrap="sage" aria-label="Sage paper" aria-pressed="false"></button>
+          <button class="wrap-swatch" type="button" data-wrap="news" aria-label="Printed paper" aria-pressed="false"></button>
+          <span class="drawer-divider"></span>
+          <button class="ribbon-choice selected" type="button" data-ribbon="silk" aria-pressed="true">Silk</button>
+          <button class="ribbon-choice" type="button" data-ribbon="twine" aria-pressed="false">Twine</button>
+          <button class="ribbon-choice" type="button" data-ribbon="velvet" aria-pressed="false">Velvet</button>
+        </div>
+      </div>
+    </section>
+    <section class="worktable" aria-labelledby="table-title">
+      <div class="table-heading">
+        <div><p class="eyebrow">A GIFT, GROWN FROM A THOUGHT</p><h1 id="table-title">Make a little <em>something</em></h1></div>
+        <span class="stem-count"><b id="stem-count">0</b> stems</span>
+      </div>
+      <div class="canvas-frame">
+        <div class="frame-caption"><span>THE ARRANGEMENT</span><span id="arrangement-id">NO. 001</span></div>
+        <canvas id="bouquet" width="900" height="650" aria-label="Preview of your illustrated bouquet"></canvas>
+        <div class="canvas-hint" id="canvas-hint">Choose a flower from the shelf to begin.</div>
+      </div>
+      <div class="note-card">
+        <div class="note-title"><span>✳</span> A LITTLE NOTE <small>OPTIONAL</small></div>
+        <label class="sr-only" for="note">Write a note for the recipient</label>
+        <textarea id="note" maxlength="160" placeholder="I saw these and thought of you…" rows="2"></textarea>
+        <div class="note-meta"><span id="note-count">0 / 160</span><span>Written on flower-shop paper</span></div>
+      </div>
+      <div class="recipient-line">
+        <label for="sender">FROM <input id="sender" maxlength="32" placeholder="Your name"></label>
+        <span class="arrow">→</span>
+        <label for="recipient-name">TO <input id="recipient-name" maxlength="32" placeholder="Their name"></label>
+      </div>
+      <div class="table-actions">
+        <button class="quiet-action" id="clear" type="button">START OVER</button>
+        <button class="quiet-action" id="download" type="button">SAVE AS PNG ↓</button>
+        <button class="send-action" id="share" type="button">SEND THIS BOUQUET <span>✉</span></button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite">The shop is quiet. Take your time.</p>
+    </section>
+  </main>
+  <section id="recipient" class="recipient-view" hidden aria-labelledby="recipient-title">
+    <div class="recipient-window">
+      <p class="eyebrow">A FLOWER SHOP DELIVERY</p>
+      <h1 id="recipient-title">Something came<br><em>for you.</em></h1>
+      <p class="delivery-to" id="delivery-to"></p>
+      <div class="wrapped-bouquet" aria-hidden="true"><div class="closed-paper"></div><span class="closed-ribbon"></span><span class="seal">✳</span></div>
+      <button id="unwrap" class="send-action" type="button">UNWRAP YOUR FLOWERS <span>↗</span></button>
+      <div class="revealed-gift" id="revealed-gift" hidden>
+        <canvas id="gift-canvas" width="900" height="650" aria-label="A bouquet arranged for you"></canvas>
+        <p class="gift-note" id="gift-note"></p>
+        <p class="gift-signature" id="gift-signature"></p>
+        <button id="make-one" class="quiet-action" type="button">MAKE A BOUQUET OF YOUR OWN</button>
+      </div>
+    </div>
+  </section>
+  <dialog id="privacy-dialog" class="privacy-dialog">
+    <button class="dialog-close" id="privacy-close" type="button" aria-label="Close sharing note">×</button>
+    <p class="eyebrow">A KIND LITTLE REMINDER</p>
+    <h2>Links are not locked.</h2>
+    <p>Your names, note and bouquet choices are packed into the link so the bouquet can open on another device. They are not encrypted; anyone with the link can read them. Don't include private or sensitive information.</p>
+    <button class="quiet-action" id="privacy-done" type="button">UNDERSTOOD</button>
+  </dialog>
+  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+</body>
+</html>

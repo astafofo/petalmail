@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e9e3d4"/>
+  <path d="M0 465h1200v165H0z" fill="#cfc5b2"/>
+  <path d="M75 90h245v255H75z" fill="#d8cfbd" stroke="#9f9887" stroke-width="3"/>
+  <path d="M97 112h201v122H97z" fill="#a5ad93"/><path d="M100 260h196v65H100z" fill="#bb9e7d"/>
+  <g fill="#c47d7c"><path d="M131 201c-28-43 8-70 29-34 20-37 57-9 28 34-16 22-41 20-57 0z"/><path d="M218 194c-23-38 10-63 27-32 19-32 49-7 25 32-14 20-37 19-52 0z"/></g>
+  <path d="M500 455 546 239h111l46 216z" fill="#d4c6aa"/><path d="M554 452 598 186m-48 247-91-214m123 224 89-216" stroke="#657a5a" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#c67b7b"><circle cx="598" cy="183" r="33"/><circle cx="465" cy="228" r="28"/><circle cx="687" cy="229" r="29"/><circle cx="552" cy="236" r="30"/></g>
+  <g fill="#e2bd64"><circle cx="545" cy="207" r="18"/><circle cx="648" cy="230" r="19"/></g>
+  <path d="M720 420h340" stroke="#9c8b70" stroke-width="2"/><text x="750" y="290" font-family="Georgia,serif" font-size="66" fill="#4f5c49" font-style="italic">petalmail</text>
+  <text x="755" y="345" font-family="Georgia,serif" font-size="20" letter-spacing="5" fill="#8a806e">A SMALL FLOWER SHOP</text>
+  <path d="M759 376h254" stroke="#b88c81" stroke-width="2"/>
+</svg>

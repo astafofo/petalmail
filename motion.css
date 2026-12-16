@@ -1,0 +1,5 @@
+.canvas-frame canvas{transform-origin:50% 86%;animation:flower-sway 5.5s ease-in-out infinite}
+.wrapped-bouquet{transition:transform .65s ease,opacity .55s ease,height .55s ease}
+.wrapped-bouquet.unwrapped{transform:translateY(12px) rotate(-7deg) scale(.8);opacity:0;height:0;margin-top:0;margin-bottom:0}
+@keyframes flower-sway{0%,100%{transform:rotate(-.25deg)}50%{transform:rotate(.25deg)}}
+@media(prefers-reduced-motion:reduce){.canvas-frame canvas{animation:none}.wrapped-bouquet{transition:none}}
